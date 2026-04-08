@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ranglisten</title>
+    <style>
+      body{
+        background: #f5f9ff;
+      }
+      textarea, input, button, body{
+        font-family: Arial, Helvetica, sans-serif;
+      }
+        table {
+          width: 100%;
+          margin: auto;
+          border-collapse: collapse;
+            }
+        td {
+          border: 1px solid #000000;
+          height: 100px;
+          text-align: center;
+        }
+        .rankA {
+          width: 40px;
+          font-weight: bold;
+          background: #37f730;
+        }
+        .rankB {
+          width: 40px;
+          font-weight: bold;
+          background: #fff350;
+        }
+        .rankC {
+          width: 40px;
+          font-weight: bold;
+          background: #ff9e2f;
+        }
+        .rankD {
+          width: 40px;
+          font-weight: bold;
+          background: #ff2b2b;
+        }
+        .dropzone {
+          background: #fafafa;
+        }
+        .item {
+          padding: 12px;
+          background: #d6d6d6;
+          color: rgb(0, 0, 0);
+          border-radius: 6px;
+          text-align: center;
+          touch-action: none;
+          min-width: 80px;
+        }
+        .items {
+          display: flex;
+          justify-content: center;
+          gap: 10px;
+          flex-wrap: wrap;
+          margin: 20px auto;
+        }
+        textarea{
+          width: 90%;
+          height: 75%;
+          padding: 12px;
+          font-size: 16px;
+          background: #fafafa;
+          border: none;
+          outline: none;
+          resize: none;
+        }
+        button{
+          background: #d6d6d6;
+          padding: 12px 24px;
+          font-size: 16px;
+          border: none;
+          text-align: center;
+          border-radius: 100px;
+        }
+        .button-container{
+          margin-top: 10px;
+          display: flex;
+          justify-content: center;
+        }
+    </style>
+</head>
+<body>
+  <h2>Level 1/5 - Obst</h2>
+    <h3>Die Wörter unten richtig in die Rangliste eintragen</h3>
+    <h3>(Du musst so denken wie ich - also ob ich die Dinge mag oder nicht)</h3>
+    <div class="rangliste" id="liste">
+        <table>
+            <tbody>
+                <tr><td class="rankA">A</td><td class="dropzone"><textarea placeholder="Beispiel: Apfel, Banane, Kiwi" id="inputA"></textarea></td></tr>
+                <tr><td class="rankB">B</td><td class="dropzone"><textarea id="inputB"></textarea></td></tr>
+                <tr><td class="rankC">C</td><td class="dropzone"><textarea id="inputC"></textarea></td></tr>
+                <tr><td class="rankD">D</td><td class="dropzone"><textarea id="inputD"></textarea></td></tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="button-container">
+      <button onClick="check()">überprüfen</button>
+    </div>
+    <h3>Diese Dinge musst du eintragen, jedes jeweils einmal (Reihenfolge ist egal, z.b. Erdbeere, Apfel = Apfel, Erdbeere)</h3>
+    <div class="items">
+        <div class="item">Apfel</div>
+        <div class="item">Banane</div>
+        <div class="item">Birne</div>
+        <div class="item">Kiwi</div>
+        <div class="item">Kirsche</div>
+        <div class="item">Erdbeere</div>
+        <div class="item">Blaubeere</div>
+        <div class="item">Himbeere</div>
+        <div class="item">Ananas</div>
+        <div class="item">Mandarine</div>
+        <div class="item">Wassermelone</div>
+        <div class="item">Honigmelone</div>
+    </div>
+<script>
+  function check() {
+  const correct = {
+    A: ["Apfel", "Erdbeere", "Honigmelone"],
+    B: ["Banane", "Mandarine", "Wassermelone"],
+    C: ["Kiwi", "Kirsche"],
+    D: ["Birne", "Blaubeere", "Himbeere", "Ananas"]
+  };
+
+  const inputs = {
+    A: document.getElementById("inputA").value,
+    B: document.getElementById("inputB").value,
+    C: document.getElementById("inputC").value,
+    D: document.getElementById("inputD").value
+  };
+
+  let allCorrect = true;
+
+  for (let key of ["A","B","C","D"]) {
+    const arr = inputs[key].split(",").map(x => x.trim()).filter(x => x !== "");
+
+    arr.sort();
+    correct[key].sort();
+
+    if (arr.length !== correct[key].length || !arr.every((val, i) => val === correct[key][i])) {
+      allCorrect = false;
+      console.log(`Feld ${key} ist falsch!`);
+    }
+  }
+
+  if (allCorrect) {
+    alert("Richtig");
+      window.location.href = "level2.html";
+  }
+}
+</script>
+</body>
+</html>
